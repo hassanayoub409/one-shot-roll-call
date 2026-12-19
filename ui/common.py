@@ -66,7 +66,8 @@ def presets():
     if not cal:
         return PROVISIONAL["presets"]
     ops = cal["variants"][cal["pipeline"]["variant"]]["operating_points"]
-    return {"Strict": ops["strict"]["threshold"], "Balanced": cal["threshold"], "Lenient": ops["lenient"]["threshold"]}
+    values = {"Strict": ops["strict"]["threshold"], "Balanced": cal["threshold"], "Lenient": ops["lenient"]["threshold"]}
+    return {k: round(v, 2) for k, v in values.items()}  # the same 0.01 steps as the threshold sliders
 
 
 # ------------------------------------------------------------------ state

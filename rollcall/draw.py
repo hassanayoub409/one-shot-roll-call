@@ -13,6 +13,15 @@ def _font(size):
         return ImageFont.load_default()
 
 
+def fit(draw, text, font, max_width):
+    """Shortens a label with an ellipsis so it is not much wider than its face box."""
+    if draw.textlength(text, font=font) <= max_width:
+        return text
+    while len(text) > 1 and draw.textlength(text + "…", font=font) > max_width:
+        text = text[:-1]
+    return text.rstrip() + "…"
+
+
 def annotate(rgb, faces, labels, colors, max_side=1400):
     """Boxes and labels on a copy of the photo, scaled down to max_side for display."""
     img = Image.fromarray(rgb)
@@ -26,6 +35,7 @@ def annotate(rgb, faces, labels, colors, max_side=1400):
         x, y, w, h = (v * scale for v in face.box)
         draw.rectangle([x, y, x + w, y + h], outline=color, width=width)
         if label:
+            label = fit(draw, label, font, max(w * 1.3, 40))
             l, t, r, b = draw.textbbox((0, 0), label, font=font)
             tw, th = r - l, b - t
             ty = y - th - 2 * width - 4 if y - th - 2 * width - 4 > 0 else y + h + 2

@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from rollcall import lfw  # noqa: E402
+from rollcall.faces import detect, load_rgb  # noqa: E402
 from rollcall.paths import DEMO_DIR  # noqa: E402
 
 # Varied public figures with many LFW pictures each (a different enrolment and group-photo picture is needed).
@@ -94,7 +95,16 @@ def main():
     (args.out / "roster").mkdir(parents=True)
     (args.out / "checks").mkdir()
 
-    picks = {n: list(rng.permutation(everyone[n])) for n in names + strangers}
+    # Only pictures with exactly one detectable face: someone in the background (often another LFW person,
+    # e.g. a tennis opponent) would make the demo's answer ambiguous.
+    def one_face(path):
+        return len(detect(load_rgb(path), score_threshold=0.6)) == 1
+
+    picks = {}
+    for n in names + strangers:
+        shuffled = list(rng.permutation(everyone[n]))
+        clean = [q for q in shuffled if one_face(q)]
+        picks[n] = clean + [q for q in shuffled if q not in clean]
     manifest = {"source": "Labeled Faces in the Wild (LFW), http://vis-www.cs.umass.edu/lfw/",
                 "roster": {}, "group_photo": {}, "checks": []}
     for n in names:

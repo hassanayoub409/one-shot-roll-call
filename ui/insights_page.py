@@ -60,10 +60,11 @@ def lfw_section(cal):
     fig = go.Figure(go.Bar(
         y=[variant_label(k) for k in order], x=[v[k]["accuracy"] * 100 for k in order], orientation="h",
         marker=dict(color=[GREEN if k == best else "#c9c9bf" for k in order], cornerradius=4),
-        text=[f"{v[k]['accuracy']:.1%}" for k in order], textposition="outside",
+        text=[f"{v[k]['accuracy']:.1%}" for k in order], textposition="outside", cliponaxis=False,
         hovertemplate="%{y}<br>accuracy %{x:.2f}%<extra></extra>"))
     lo = min(v[k]["accuracy"] for k in v) * 100
     layout(fig, height=300, hovermode="closest", showlegend=False)
+    fig.update_layout(margin=dict(l=10, r=60, t=30, b=10))  # room for the labels right of the bars
     fig.update_xaxes(range=[max(lo - 5, 0), 100.5], title="10-fold accuracy on LFW (%)")
     st.markdown("**What each improvement is worth** (green = the pipeline this app uses)")
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
@@ -80,8 +81,11 @@ def threshold_explorer(cal):
     st.subheader("Choosing the threshold is a trade-off")
     h, curve = cal["histogram"], cal["curve"]
     grid = np.array(curve["threshold"])
-    thr = st.slider("Threshold", float(grid[0]), float(grid[-1]), float(round(c.threshold(), 2)), 0.01,
-                    key="explore_thr")
+    current = float(round(c.threshold(), 2))
+    if st.session_state.get("explore_for") != current:  # follow the app's threshold when it changes elsewhere
+        st.session_state.explore_thr = current
+        st.session_state.explore_for = current
+    thr = st.slider("Threshold", float(grid[0]), float(grid[-1]), step=0.01, key="explore_thr")
     i = int(np.argmin(np.abs(grid - thr)))
     far, frr = curve["far"][i], curve["frr"][i]
 

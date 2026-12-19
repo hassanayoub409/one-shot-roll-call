@@ -23,7 +23,7 @@
   },
   "Nicole Kidman": {
    "file": "roster/Nicole_Kidman.jpg",
-   "lfw": "Nicole_Kidman_0012.jpg"
+   "lfw": "Nicole_Kidman_0014.jpg"
   },
   "Hugo Chavez": {
    "file": "roster/Hugo_Chavez.jpg",
@@ -61,7 +61,7 @@
      204,
      204
     ],
-    "lfw": "Nicole_Kidman_0014.jpg",
+    "lfw": "Nicole_Kidman_0002.jpg",
     "role": "student"
    },
    {
@@ -138,7 +138,7 @@
      205,
      205
     ],
-    "lfw": "Serena_Williams_0047.jpg",
+    "lfw": "Serena_Williams_0027.jpg",
     "role": "student"
    },
    {
@@ -202,14 +202,14 @@
    "claimed": "Serena Williams",
    "truth": "Serena Williams",
    "genuine": true,
-   "lfw": "Serena_Williams_0027.jpg"
+   "lfw": "Serena_Williams_0037.jpg"
   },
   {
    "file": "checks/check_2.jpg",
    "claimed": "Junichiro Koizumi",
    "truth": "Junichiro Koizumi",
    "genuine": true,
-   "lfw": "Junichiro_Koizumi_0020.jpg"
+   "lfw": "Junichiro_Koizumi_0012.jpg"
   },
   {
    "file": "checks/check_3.jpg",

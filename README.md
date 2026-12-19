@@ -2,7 +2,9 @@
 
 Take class attendance from a single photo of the room. Each student is enrolled once with **one photo** (one-shot learning); afterwards a pretrained **FaceNet** recognizes everyone in a class photo, flags faces that are not on the roster instead of guessing a name, and exports the attendance as CSV. An **ID check** mode confirms that a candidate at an exam-hall door is who they claim to be.
 
-<!-- After running the Colab notebook, add a screenshot: assets/screenshot.png -->
+![Walkthrough: enroll a class from one photo each, take attendance from a class photo, check an ID, explore the threshold](assets/demo.gif)
+
+*30-second walkthrough on the built-in demo class (pictures from LFW).*
 
 ## The problem
 
@@ -23,15 +25,21 @@ photo ─► YuNet face detector ─► rotate so the eyes are level ─► squa
 
 ## Results on LFW
 
-<!-- Filled from models/calibration.json after running notebooks/prepare_on_colab.ipynb -->
-The *How reliable is it?* page shows the full numbers. Summary (10-fold accuracy on the 6,000 official LFW test pairs):
+Same pretrained network, different ways of feeding it. 10-fold accuracy on the 6,000 official LFW test pairs (the threshold is chosen on 9 folds and tested on the 10th):
 
 | Pipeline | Accuracy |
 |---|---|
-| Course lab: whole picture, pixels / 255 | *run the notebook* |
-| Whole picture, per-image standardization | |
-| Detected face crop | |
-| Detected, aligned face crop (this app) | |
+| Course lab: whole picture, pixels / 255 | 69.8% ± 1.9 |
+| Whole picture, per-image standardization | 78.2% ± 1.5 |
+| Detected face crop, no rotation | 99.3% ± 0.4 |
+| **Detected, aligned face crop, margin 0.2 (this app)** | **99.4% ± 0.4** |
+
+- Cropping the face is the improvement that matters; rotating it upright adds little on LFW, whose faces are mostly upright. The 99.4% is in line with the ~99.2% published for this checkpoint.
+- At the lab's fixed threshold of 0.7, its pipeline would refuse **79%** of genuine pairs. This app's Balanced threshold (1.09) accepts 4 strangers and refuses 10 genuine people in 1,000; Strict (1.01) accepts 1 stranger in 1,000.
+- The crop margin was chosen among four values on the same LFW pairs, so the top line is very slightly optimistic.
+- On the demo class photo, all 9 present students are recognized and both strangers rejected. One stranger (Naomi Watts) is within the threshold of Nicole Kidman, so the lab's `who_is_it`, which labels each face on its own, names her Nicole Kidman too; had Nicole Kidman been absent, she would have been marked present. Matching the whole photo at once gives that name to the real Nicole Kidman and flags the stranger.
+
+The *How reliable is it?* page shows the distributions and an interactive threshold explorer.
 
 ## Get it running
 
@@ -46,14 +54,9 @@ python scripts/download_models.py                   # optional: the app also dow
 streamlit run app.py
 ```
 
-The app works right away with your own photos. Two extras come from a one-off run on Google Colab (no training, about 15 minutes):
+`models/calibration.json` (the LFW measurements and thresholds) and `assets/demo/` (the demo class) are included. To reproduce them, run `python scripts/calibrate_lfw.py` and `python scripts/build_demo.py` (no training; about 40 minutes on a laptop CPU, LFW is downloaded and checksum-verified), or `notebooks/prepare_on_colab.ipynb` on Colab.
 
-1. Open `notebooks/prepare_on_colab.ipynb` in Colab (a T4 GPU makes it faster) and run the cells. It measures the pipeline on LFW and builds the demo class.
-2. Unzip the downloaded `roll_call_outputs.zip` in the project folder. It adds `models/calibration.json` (thresholds and the reliability page) and `assets/demo/` (the demo class).
-
-Without `calibration.json` the app uses a provisional threshold and says so.
-
-**Deploy on Streamlit Community Cloud:** commit `models/calibration.json` and `assets/demo/`, pick Python 3.12 in the advanced settings, and set `app.py` as the entry point. The FaceNet weights are downloaded when the app first starts.
+**Deploy on Streamlit Community Cloud:** pick Python 3.12 in the advanced settings, and set `app.py` as the entry point. The FaceNet weights are downloaded when the app first starts.
 
 **Tests:** `pip install -r requirements-dev.txt && python -m pytest -q`
 

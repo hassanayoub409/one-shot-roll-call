@@ -13,14 +13,13 @@ def gauge(dist, thr):
     top = max(1.6, dist + 0.1)
     fig = go.Figure(go.Indicator(
         mode="gauge+number", value=dist, number={"valueformat": ".2f", "font": {"size": 34}},
-        title={"text": "Distance between the two faces", "font": {"size": 14}},
         gauge={"shape": "bullet", "axis": {"range": [0, top]},
                "bar": {"color": "#2b2b2b", "thickness": 0.35},
                "steps": [{"range": [0, max(thr - 0.05, 0)], "color": GREEN},
                          {"range": [max(thr - 0.05, 0), thr], "color": YELLOW},
                          {"range": [thr, top], "color": RED}],
                "threshold": {"line": {"color": AMBER, "width": 4}, "thickness": 0.9, "value": thr}}))
-    fig.update_layout(height=130, margin=dict(l=20, r=30, t=40, b=10), paper_bgcolor="rgba(0,0,0,0)")
+    fig.update_layout(height=100, margin=dict(l=10, r=30, t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
     return fig
 
 
@@ -76,6 +75,8 @@ def render():
         else:
             c.verdict("bad", f"Not {claimed}", "The face does not match the enrolled photo. Check the ID by hand.")
         st.plotly_chart(gauge(dist, thr), width="stretch", config={"displayModeBar": False})
+        st.caption(f"Distance between the two faces: {dist:.2f}. The amber line is the threshold ({thr:.2f}); "
+                   "green = same person, red = different people.")
 
         a, b = st.columns(2)
         a.image(roster.thumbnails[claimed][0], caption=f"Enrolled: {claimed}", width="stretch")
