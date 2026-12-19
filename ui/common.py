@@ -127,13 +127,24 @@ def quality_notes(face, n_faces):
 
 
 def demo_truth(faces, demo):
-    """Who each detected face in the demo class photo really is (by which tile its centre falls in), or None."""
-    out = []
+    """Who each detected face in the demo class photo really is, from the tile its centre falls in.
+
+    The largest face in a tile is that tile's person; any other face in it (someone in the background of the
+    original picture) is "background", and faces outside every tile are None.
+    """
+    tiles = []
     for f in faces:
         cx, cy = f.box[0] + f.box[2] / 2, f.box[1] + f.box[3] / 2
-        out.append(next((p["name"] for p in demo["group_photo"]["people"]
-                         if p["box"][0] <= cx <= p["box"][0] + p["box"][2]
-                         and p["box"][1] <= cy <= p["box"][1] + p["box"][3]), None))
+        tiles.append(next((k for k, p in enumerate(demo["group_photo"]["people"])
+                           if p["box"][0] <= cx <= p["box"][0] + p["box"][2]
+                           and p["box"][1] <= cy <= p["box"][1] + p["box"][3]), None))
+    out = []
+    for i, (f, k) in enumerate(zip(faces, tiles)):
+        if k is None:
+            out.append(None)
+            continue
+        biggest = max((j for j, t in enumerate(tiles) if t == k), key=lambda j: faces[j].box[2] * faces[j].box[3])
+        out.append(demo["group_photo"]["people"][k]["name"] if i == biggest else "background")
     return out
 
 

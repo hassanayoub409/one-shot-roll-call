@@ -1,5 +1,6 @@
 """Downloading and checking the pretrained model files."""
 import hashlib
+import ssl
 import urllib.request
 
 from .paths import PRETRAINED_PATH, FACENET_SHA256, FACENET_URL, YUNET_PATH, YUNET_SHA256, YUNET_URL
@@ -15,6 +16,27 @@ def sha256(path):
     return h.hexdigest()
 
 
+def _ssl_context():
+    # certifi's CA bundle (installed with Streamlit) also works where Python has no system certificates,
+    # e.g. python.org builds on macOS before "Install Certificates.command" was run.
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
+
+
+def download(url, dest, progress=None):
+    """Streams url to dest. progress(fraction) is called while downloading when the size is known."""
+    with urllib.request.urlopen(url, context=_ssl_context(), timeout=60) as r, open(dest, "wb") as f:
+        total, done = int(r.headers.get("Content-Length") or 0), 0
+        for chunk in iter(lambda: r.read(1 << 20), b""):
+            f.write(chunk)
+            done += len(chunk)
+            if progress and total:
+                progress(min(1.0, done / total))
+
+
 def missing():
     return [(p, u, s) for p, u, s in FILES if not p.exists()]
 
@@ -24,12 +46,7 @@ def ensure_models(progress=None):
     for path, url, expected in missing():
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(path.suffix + ".part")
-
-        def hook(blocks, block_size, total, name=path.name):
-            if progress and total > 0:
-                progress(min(1.0, blocks * block_size / total), name)
-
-        urllib.request.urlretrieve(url, tmp, reporthook=hook)
+        download(url, tmp, (lambda f, name=path.name: progress(f, name)) if progress else None)
         got = sha256(tmp)
         if got != expected:
             tmp.unlink(missing_ok=True)

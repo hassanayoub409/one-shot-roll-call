@@ -7,7 +7,7 @@ No training happens here: the pretrained network only computes encodings. Compar
   aligned_mX     detected face rotated upright, crop margin X, standardization  (the app's pipeline)
 The aligned variant with the best 10-fold accuracy becomes the app's pipeline and threshold.
 
-  python scripts/calibrate_lfw.py                       # downloads LFW with scikit-learn (about 180 MB)
+  python scripts/calibrate_lfw.py                       # downloads LFW (about 180 MB, checksum verified)
   python scripts/calibrate_lfw.py --lfw-dir D --pairs P # use files you already have
   python scripts/calibrate_lfw.py --limit 300           # quick check on 300 pairs
 """
@@ -54,7 +54,7 @@ def main():
     args = ap.parse_args()
 
     if args.lfw_dir is None or args.pairs is None:
-        print("Downloading LFW with scikit-learn...")
+        print("Getting LFW...")
         args.lfw_dir, args.pairs = lfw.download()
     pairs = lfw.read_pairs(args.pairs, args.lfw_dir)
     if args.limit:

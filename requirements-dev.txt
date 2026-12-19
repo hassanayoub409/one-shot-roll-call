@@ -1,4 +1,4 @@
-# Tests and the LFW scripts (scripts/calibrate_lfw.py, scripts/build_demo.py)
+# Tests
 -r requirements.txt
 pytest>=8.0
-scikit-learn>=1.4
+

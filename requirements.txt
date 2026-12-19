@@ -12,3 +12,4 @@ pandas>=2.0
 pillow>=10.1
 h5py>=3.10
 plotly>=5.20
+certifi  # CA certificates for the model downloads

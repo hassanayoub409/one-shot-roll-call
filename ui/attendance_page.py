@@ -65,19 +65,21 @@ def unknown_faces(results, roster):
 
 
 def demo_score(results, demo):
-    """Scores the demo photo against the known answer: present students named, strangers rejected."""
+    """Scores the demo photo against the known answer: students named, strangers and background faces rejected."""
     truth = demo["group_photo"]
     _, a, matches = results[0]
     who = c.demo_truth(a.faces, demo)
     expected = {p["name"] for p in truth["people"]}
-    seen = {w for w in who if w}
+    seen = {w for w in who if w and w != "background"}
+    n_background = who.count("background")
     right = sum((m.name == w) if w in truth["present"] else (m.name is None) for m, w in zip(matches, who) if w)
-    total = len(expected)
+    total = len(expected) + n_background
     if seen != expected:
-        st.info(f"Demo check: {len(seen)} of the {total} people in the photo were detected.")
+        st.info(f"Demo check: {len(seen)} of the {len(expected)} people in the photo were detected.")
+    extra = f", {n_background} face{'s' if n_background > 1 else ''} in the background to ignore" if n_background else ""
     getattr(st, "success" if right == total else "warning")(
         f"**Demo check:** {right} of {total} faces handled correctly "
-        f"({len(truth['present'])} students to recognize, {len(truth['strangers'])} strangers to reject; "
+        f"({len(truth['present'])} students to recognize, {len(truth['strangers'])} strangers to reject{extra}; "
         f"{len(truth['absent'])} enrolled students are absent).", icon=":material/fact_check:")
 
 

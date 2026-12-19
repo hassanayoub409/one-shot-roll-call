@@ -5,7 +5,7 @@
   checks/*.jpg          ID-check cases: a genuine person, an impostor using someone else's name
   manifest.json         who is who, so the app can score itself
 
-  python scripts/build_demo.py                        # downloads LFW with scikit-learn
+  python scripts/build_demo.py                        # downloads LFW (checksum verified)
   python scripts/build_demo.py --lfw-dir path/to/lfw  # use a folder you already have
 """
 import argparse

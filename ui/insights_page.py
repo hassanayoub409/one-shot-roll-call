@@ -178,7 +178,7 @@ def face_pool(roster):
     if demo:
         a = c.analyze_photo(c.file_bytes(DEMO_DIR / demo["group_photo"]["file"]))
         for f, e, who in zip(a.faces, a.encodings, c.demo_truth(a.faces, demo)):
-            if who:
+            if who and who != "background":
                 pool.append((f"{who} · class photo", who, e, f.crop))
     return pool
 
