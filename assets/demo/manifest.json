@@ -1,0 +1,229 @@
+{
+ "source": "Labeled Faces in the Wild (LFW), http://vis-www.cs.umass.edu/lfw/",
+ "roster": {
+  "Serena Williams": {
+   "file": "roster/Serena_Williams.jpg",
+   "lfw": "Serena_Williams_0011.jpg"
+  },
+  "Junichiro Koizumi": {
+   "file": "roster/Junichiro_Koizumi.jpg",
+   "lfw": "Junichiro_Koizumi_0047.jpg"
+  },
+  "Gloria Macapagal Arroyo": {
+   "file": "roster/Gloria_Macapagal_Arroyo.jpg",
+   "lfw": "Gloria_Macapagal_Arroyo_0014.jpg"
+  },
+  "Luiz Inacio Lula da Silva": {
+   "file": "roster/Luiz_Inacio_Lula_da_Silva.jpg",
+   "lfw": "Luiz_Inacio_Lula_da_Silva_0005.jpg"
+  },
+  "Kofi Annan": {
+   "file": "roster/Kofi_Annan.jpg",
+   "lfw": "Kofi_Annan_0018.jpg"
+  },
+  "Nicole Kidman": {
+   "file": "roster/Nicole_Kidman.jpg",
+   "lfw": "Nicole_Kidman_0012.jpg"
+  },
+  "Hugo Chavez": {
+   "file": "roster/Hugo_Chavez.jpg",
+   "lfw": "Hugo_Chavez_0028.jpg"
+  },
+  "Megawati Sukarnoputri": {
+   "file": "roster/Megawati_Sukarnoputri.jpg",
+   "lfw": "Megawati_Sukarnoputri_0019.jpg"
+  },
+  "Lleyton Hewitt": {
+   "file": "roster/Lleyton_Hewitt.jpg",
+   "lfw": "Lleyton_Hewitt_0001.jpg"
+  },
+  "Jennifer Lopez": {
+   "file": "roster/Jennifer_Lopez.jpg",
+   "lfw": "Jennifer_Lopez_0012.jpg"
+  },
+  "Atal Bihari Vajpayee": {
+   "file": "roster/Atal_Bihari_Vajpayee.jpg",
+   "lfw": "Atal_Bihari_Vajpayee_0017.jpg"
+  },
+  "Amelie Mauresmo": {
+   "file": "roster/Amelie_Mauresmo.jpg",
+   "lfw": "Amelie_Mauresmo_0006.jpg"
+  }
+ },
+ "group_photo": {
+  "file": "group_photo.jpg",
+  "people": [
+   {
+    "name": "Nicole Kidman",
+    "box": [
+     30,
+     37,
+     204,
+     204
+    ],
+    "lfw": "Nicole_Kidman_0014.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Lleyton Hewitt",
+    "box": [
+     254,
+     48,
+     221,
+     221
+    ],
+    "lfw": "Lleyton_Hewitt_0037.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Megawati Sukarnoputri",
+    "box": [
+     505,
+     37,
+     219,
+     219
+    ],
+    "lfw": "Megawati_Sukarnoputri_0008.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Amelie Mauresmo",
+    "box": [
+     730,
+     34,
+     202,
+     202
+    ],
+    "lfw": "Amelie_Mauresmo_0009.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Luiz Inacio Lula da Silva",
+    "box": [
+     965,
+     41,
+     193,
+     193
+    ],
+    "lfw": "Luiz_Inacio_Lula_da_Silva_0020.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Pervez Musharraf",
+    "box": [
+     1198,
+     49,
+     206,
+     206
+    ],
+    "lfw": "Pervez_Musharraf_0012.jpg",
+    "role": "stranger"
+   },
+   {
+    "name": "Naomi Watts",
+    "box": [
+     138,
+     271,
+     195,
+     195
+    ],
+    "lfw": "Naomi_Watts_0017.jpg",
+    "role": "stranger"
+   },
+   {
+    "name": "Serena Williams",
+    "box": [
+     386,
+     279,
+     205,
+     205
+    ],
+    "lfw": "Serena_Williams_0047.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Junichiro Koizumi",
+    "box": [
+     611,
+     271,
+     211,
+     211
+    ],
+    "lfw": "Junichiro_Koizumi_0026.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Gloria Macapagal Arroyo",
+    "box": [
+     848,
+     273,
+     206,
+     206
+    ],
+    "lfw": "Gloria_Macapagal_Arroyo_0036.jpg",
+    "role": "student"
+   },
+   {
+    "name": "Kofi Annan",
+    "box": [
+     1084,
+     283,
+     206,
+     206
+    ],
+    "lfw": "Kofi_Annan_0027.jpg",
+    "role": "student"
+   }
+  ],
+  "present": [
+   "Serena Williams",
+   "Junichiro Koizumi",
+   "Gloria Macapagal Arroyo",
+   "Luiz Inacio Lula da Silva",
+   "Kofi Annan",
+   "Nicole Kidman",
+   "Megawati Sukarnoputri",
+   "Lleyton Hewitt",
+   "Amelie Mauresmo"
+  ],
+  "absent": [
+   "Hugo Chavez",
+   "Jennifer Lopez",
+   "Atal Bihari Vajpayee"
+  ],
+  "strangers": [
+   "Naomi Watts",
+   "Pervez Musharraf"
+  ]
+ },
+ "checks": [
+  {
+   "file": "checks/check_1.jpg",
+   "claimed": "Serena Williams",
+   "truth": "Serena Williams",
+   "genuine": true,
+   "lfw": "Serena_Williams_0027.jpg"
+  },
+  {
+   "file": "checks/check_2.jpg",
+   "claimed": "Junichiro Koizumi",
+   "truth": "Junichiro Koizumi",
+   "genuine": true,
+   "lfw": "Junichiro_Koizumi_0020.jpg"
+  },
+  {
+   "file": "checks/check_3.jpg",
+   "claimed": "Gloria Macapagal Arroyo",
+   "truth": "Naomi Watts",
+   "genuine": false,
+   "lfw": "Naomi_Watts_0016.jpg"
+  },
+  {
+   "file": "checks/check_4.jpg",
+   "claimed": "Kofi Annan",
+   "truth": "Luiz Inacio Lula da Silva",
+   "genuine": false,
+   "lfw": "Luiz_Inacio_Lula_da_Silva_0043.jpg"
+  }
+ ]
+}
