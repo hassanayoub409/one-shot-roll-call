@@ -1,0 +1,14 @@
+# Runs the app. Python 3.10 to 3.12.
+# TensorFlow 2.16.2 is the last release with wheels for Intel Macs; it needs NumPy < 2.
+tensorflow==2.16.2
+numpy>=1.26,<2
+# 4.10 is the newest OpenCV with wheels for macOS 12 (Intel); it includes the YuNet face detector.
+opencv-python-headless==4.10.0.84
+streamlit>=1.46,<2
+# Streamlit 1.60 serves the app with Starlette; Starlette 1.x breaks its media files (images do not load).
+starlette<1
+scipy>=1.11
+pandas>=2.0
+pillow>=10.1
+h5py>=3.10
+plotly>=5.20
