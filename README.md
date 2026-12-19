@@ -13,17 +13,6 @@ Calling names in a class of 60 takes about five minutes of every lecture, and si
 - **visitors and unregistered students** are in the room, so "who is this?" must be allowed to answer *nobody*;
 - a wrong match has a cost, so the **decision threshold** has to be chosen from evidence and the teacher must be able to correct the result.
 
-## What's in the app
-
-| Page | What it does |
-|---|---|
-| **Roster** | Enroll students from an upload, the webcam, or a whole folder of `Firstname_Lastname.jpg` photos. Shows the aligned 160×160 crop the network sees, warns about small or blurry faces and about a new face that looks like someone already enrolled. Save / reopen the roster as a small file (encodings + thumbnails, no photos). |
-| **Take attendance** | One or more photos of the class (one per half of a large room). Every face is boxed: green = recognized, amber = recognized but close to the threshold, red = not on the roster. Review table with enrolled vs. captured faces, tick boxes to correct mistakes, CSV and marked-photo download, enroll an unknown face straight from the photo. |
-| **ID check** | 1:1 verification: the candidate states a name, the camera confirms or rejects it with a distance gauge. It also checks the rest of the roster, so an impostor using a friend's name is often shown to look more like *themselves*. |
-| **How reliable is it?** | The pipeline, measured accuracy on the public LFW benchmark (the course-lab pipeline vs. each improvement), an interactive threshold explorer with false-accept / false-reject rates, a map of your roster's encodings with a look-alike warning, and a triplet-loss playground on real faces. |
-
-A demo class (12 public figures from LFW, a class photo with three of them absent and two strangers present, and four ID-check cases) lets anyone try everything without photos of their own. Opening the app with `?demo=1` in the URL enrolls the demo class automatically.
-
 ## How it works
 
 ```
